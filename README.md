@@ -22,7 +22,7 @@ flowchart LR
       end
     end
   end
-  gh["GitHub (private)\nairlab repo"] -->|Flux pulls| talos
+  gh["GitHub\nAshcode11/k8s-homelab"] -->|Flux pulls| talos
   browser -->|127.0.0.1:8080| cp
   w -. "LiteLLM (Phase 5)\nCilium egress allowlist" .-> ollama
 ```
@@ -49,7 +49,7 @@ make validate       # offline: kustomize build + kubeconform
 make runtime-up     # Colima VM
 make cluster-up     # Talos + Cilium (inline bootstrap)
 make sops-key       # age key -> flux-system/sops-age
-make flux-bootstrap # Flux against your private GitHub repo
+make flux-bootstrap # Flux against github.com/Ashcode11/k8s-homelab
 make smoke status
 ```
 

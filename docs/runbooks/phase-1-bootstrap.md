@@ -28,17 +28,18 @@ Expected: 2 nodes Ready, Cilium OK, KubeProxyReplacement True.
 If `cluster-up` hangs at node readiness: `talosctl --context airlab -n 10.5.0.2 logs controller-runtime`
 and check the inline manifests applied (`talosctl -n 10.5.0.2 get manifests`).
 
-## 4. Git + GitHub [ASK: creates a PRIVATE repo and pushes]
+## 4. Git + GitHub [ASK: pushes]
+The GitOps repo is github.com/Ashcode11/k8s-homelab (set in versions.env).
 ```
-git init -b main && pre-commit install && git add -A && git commit -m "airlab: phase 1 scaffold"
-gh repo create airlab --private --source=. --push
+git clone https://github.com/Ashcode11/k8s-homelab ~/Code/k8s-homelab && cd ~/Code/k8s-homelab
+pre-commit install
 ```
 
 ## 5. SOPS key + Flux
 ```
 make sops-key                      # writes ~/.config/sops/age/airlab.agekey, secret sops-age, patches .sops.yaml
 git commit -am "sops: set age recipient" && git push
-export GITHUB_USER=<you> GITHUB_TOKEN=$(gh auth token)
+export GITHUB_TOKEN=$(gh auth token)
 make flux-bootstrap                # [ASK] pushes flux-system/
 flux --context admin@airlab get all -A
 ```

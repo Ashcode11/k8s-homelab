@@ -32,6 +32,7 @@ lsof -nP -iTCP:11434 -sTCP:LISTEN; ollama list 2>/dev/null; memory_pressure | ta
 ```
 Already observed from the cloud session: no ~/.docker, ~/.orbstack, ~/.colima, ~/.kube, ~/.talos
 in $HOME (so no container runtime or cluster has run here); ~/.ollama exists.
+Confirm with the owner that this Mac is the airlab host.
 
 ## Version pins (verified 2026-12-02)
 | Component | Pin | Note |
@@ -96,7 +97,8 @@ Tiers: 8 GB stop. 16 GB core + one profile; AI only with 3B and without kagent/O
 ## Next
 1. Run discovery, confirm FileVault and RAM tier, set COLIMA_MEMORY/WORKER_MEMORY in versions.env, report.
 2. Get approval for `make tools`.
-3. Phase 1 per docs/runbooks/phase-1-bootstrap.md (ask before creating the GitHub repo and pushing).
+3. Phase 1 per docs/runbooks/phase-1-bootstrap.md. GitOps repo: github.com/Ashcode11/k8s-homelab
+   (currently PUBLIC; owner must confirm public vs private before anything sensitive lands). Ask before pushing.
 4. Record measured RAM, what broke and the fix, update ADR 0001/0002 with evidence, then STOP.
 
 ## Pins actually used in the scaffold

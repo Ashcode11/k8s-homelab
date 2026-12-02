@@ -11,3 +11,12 @@ workloads/quantified-self/data/real/
 .DS_Store
 .idea/
 .vscode/
+# Local-only config and credentials (never pushed)
+.claude/
+.envrc
+*.pem
+*.key
+*.kubeconfig
+talsecret*.yaml
+secrets.yaml
+!*.sops.yaml
