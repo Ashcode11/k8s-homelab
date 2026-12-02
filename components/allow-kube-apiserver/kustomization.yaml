@@ -1,0 +1,5 @@
+# Kustomize Component for namespaces whose controllers talk to the Kubernetes API.
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources:
+  - policy.yaml

@@ -1,0 +1,5 @@
+# Phase 3: CloudNativePG operator + Barman Cloud Plugin, Garage. Per-app Postgres
+# clusters live in their owning profile, not here.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: []

@@ -1,0 +1,7 @@
+# Kustomize Component: include in every app namespace's kustomization (which must set
+# `namespace:`). Puts all endpoints in the namespace into default deny for ingress and
+# egress, then allows DNS to CoreDNS only. Everything else needs an explicit policy.
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources:
+  - policies.yaml

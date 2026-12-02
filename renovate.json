@@ -1,0 +1,44 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":dependencyDashboard"],
+  "timezone": "Asia/Kolkata",
+  "flux": { "managerFilePatterns": ["/(^|/)(clusters|infrastructure|apps)/.+\\.ya?ml$/"] },
+  "kubernetes": { "managerFilePatterns": ["/(^|/)(infrastructure|apps)/.+\\.ya?ml$/"] },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "versions.env pins",
+      "managerFilePatterns": ["/^versions\\.env$/"],
+      "matchStrings": ["# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n[A-Z_]+=(?<currentValue>\\S+)"]
+    },
+    {
+      "customType": "regex",
+      "description": "Pinned GitHub release/raw URLs in kustomizations",
+      "managerFilePatterns": ["/kustomization\\.ya?ml$/"],
+      "matchStrings": [
+        "https://github\\.com/(?<depName>kubernetes-sigs/gateway-api)/releases/download/(?<currentValue>v[0-9.]+)/",
+        "https://raw\\.githubusercontent\\.com/(?<depName>rancher/local-path-provisioner)/(?<currentValue>v[0-9.]+)/"
+      ],
+      "datasourceTemplate": "github-releases"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Talos cannot be upgraded in Docker mode: always manual (ADR 0001)",
+      "matchPackageNames": ["ghcr.io/siderolabs/talos", "siderolabs/talos"],
+      "automerge": false,
+      "labels": ["talos", "manual-only"]
+    },
+    {
+      "description": "Cilium and Gateway API move together and touch the bootstrap path",
+      "groupName": "cilium + gateway-api",
+      "matchPackageNames": ["quay.io/cilium/charts/cilium", "cilium", "kubernetes-sigs/gateway-api"],
+      "automerge": false
+    },
+    {
+      "description": "No automerge anywhere until renovate-ai-reviewer (workload 1) is live",
+      "matchUpdateTypes": ["patch", "minor", "major", "digest"],
+      "automerge": false
+    }
+  ]
+}

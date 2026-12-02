@@ -1,0 +1,6 @@
+# Gateway API CRDs, experimental channel (Cilium uses TLSRoute/TCPRoute/UDPRoute).
+# Talos installs the same file at bootstrap; Flux owns it afterwards via server-side apply.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.6.1/experimental-install.yaml

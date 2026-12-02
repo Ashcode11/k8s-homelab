@@ -1,0 +1,12 @@
+# Applied to every node (control plane and worker) via --config-patch.
+# Talos 1.14 multi-document format.
+# - Removes the default Flannel CNI: Cilium is installed as an inline manifest on the control plane.
+# - Disables kube-proxy: Cilium runs with kubeProxyReplacement=true and reaches the API server
+#   through KubePrism on localhost:7445 (enabled by default since Talos 1.6).
+apiVersion: v1alpha1
+kind: KubeFlannelCNIConfig
+$patch: delete
+---
+apiVersion: v1alpha1
+kind: KubeProxyConfig
+enabled: false

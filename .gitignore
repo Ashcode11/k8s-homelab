@@ -1,0 +1,13 @@
+# Rendered bootstrap manifests (regenerated on every cluster-up)
+talos/generated/
+# Never commit keys, kubeconfigs or talosconfigs
+*.agekey
+kubeconfig*
+talosconfig*
+.env
+# Real health data stays on the encrypted local volume, never in git
+workloads/quantified-self/data/real/
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

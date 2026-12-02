@@ -1,0 +1,10 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-kube-apiserver
+spec:
+  description: Allow egress to the Kubernetes API server.
+  endpointSelector: {}
+  egress:
+    - toEntities:
+        - kube-apiserver

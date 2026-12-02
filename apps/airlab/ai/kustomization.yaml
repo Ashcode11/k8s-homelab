@@ -1,0 +1,4 @@
+# Phase 5: LiteLLM (to native Ollama), MCP gateway, Open WebUI, SearXNG, Phoenix, agents.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: []

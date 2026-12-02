@@ -1,0 +1,6 @@
+# `make sops-key` replaces the placeholder with the real age public key.
+# Only files named *.sops.yaml are encrypted, and only their data/stringData fields.
+creation_rules:
+  - path_regex: .*\.sops\.ya?ml$
+    encrypted_regex: ^(data|stringData)$
+    age: age1REPLACE_WITH_PUBLIC_KEY

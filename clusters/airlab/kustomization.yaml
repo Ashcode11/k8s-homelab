@@ -1,0 +1,9 @@
+# Root of what Flux reconciles for the laptop cluster.
+# flux-system/ is written by `make flux-bootstrap`. Profiles under profiles/ are NOT listed
+# here on purpose: `make up-<profile>` applies them and `make down-<profile>` removes them
+# (see docs/adr/0003). Only core is always on.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - flux-system
+  - core.yaml

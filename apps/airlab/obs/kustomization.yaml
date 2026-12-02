@@ -1,0 +1,4 @@
+# Phase 2: VictoriaMetrics, Grafana, Loki, Alloy, Alertmanager, Gatus.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: []

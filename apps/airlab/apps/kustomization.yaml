@@ -1,0 +1,4 @@
+# Phase 4: Forgejo (+ its Postgres), Hugo blog, n8n (+ its Postgres).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: []

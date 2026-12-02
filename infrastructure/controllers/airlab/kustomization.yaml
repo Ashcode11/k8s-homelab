@@ -1,0 +1,23 @@
+# Laptop overlay: base controllers plus the macOS/Docker-specific Cilium values.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../base
+configMapGenerator:
+  - name: cilium-values-airlab
+    namespace: kube-system
+    files:
+      - values.yaml=cilium/values.yaml
+generatorOptions:
+  disableNameSuffixHash: true
+patches:
+  - target:
+      kind: HelmRelease
+      name: cilium
+    patch: |-
+      - op: add
+        path: /spec/valuesFrom/-
+        value:
+          kind: ConfigMap
+          name: cilium-values-airlab
+          valuesKey: values.yaml

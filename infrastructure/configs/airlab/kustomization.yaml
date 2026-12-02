@@ -1,0 +1,6 @@
+# Laptop overlay for cluster-wide configs. Nothing laptop-specific yet; the overlay
+# exists so clusters/baremetal can diverge without touching base.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../base

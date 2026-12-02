@@ -1,0 +1,28 @@
+# Takes over the Cilium release that Talos installed from the inline manifest.
+# The rendered objects carry meta.helm.sh/release-name=cilium, so Helm adopts them.
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: cilium
+spec:
+  interval: 30m
+  releaseName: cilium
+  chartRef:
+    kind: OCIRepository
+    name: cilium
+  install:
+    crds: CreateReplace
+    remediation:
+      retries: 3
+  upgrade:
+    crds: CreateReplace
+    remediation:
+      retries: 3
+      remediateLastFailure: true
+  # Never uninstall the CNI because a Kustomization was deleted.
+  uninstall:
+    keepHistory: true
+  valuesFrom:
+    - kind: ConfigMap
+      name: cilium-values-base
+      valuesKey: values.yaml
